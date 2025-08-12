@@ -1,0 +1,15 @@
+{
+    "devices": [
+        {"label" : "A1", "status" : "on"},
+        {"label" : "A2", "status" : "on"},
+        {"label" : "A3", "status" : "off"},
+        {"label" : "A4", "status" : "on"},
+        {"label" : "A5", "status" : "on"},
+        {"label" : "Z1", "status" : "on"},
+        {"label" : "Z2", "status" : "off"},
+        {"label" : "Z3", "status" : "on"},
+        {"label" : "Z4", "status" : "off"},
+        {"label" : "Z5", "status" : "off"}
+
+    ]
+}
