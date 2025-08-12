@@ -35,60 +35,85 @@ const SideBar = ({ SetBeamAngle }) => {
   // Styles
   const styles = {
     sidebar: {
-      backgroundColor: "#CCCCFF",
+      backgroundColor: "#0b1e3d", // deep navy
+      color: "#e0e0e0",
+      height: "100%",
+      padding: "12px",
+      fontFamily: "Segoe UI, sans-serif",
+    },
+    cardContainer: {
+      backgroundColor: "#132b4f",
+      padding: "10px",
+      marginBottom: "12px",
+      borderRadius: "8px",
+      boxShadow: "0 0 6px rgba(0,0,0,0.6)",
     },
 
     heading: {
       textAlign: "start",
-      margin: "10px",
+      margin: "8px 0",
+      fontSize: "14px",
+      letterSpacing: "1px",
+      color: "#4a8ad4", // bright control-blue accent
+      borderBottom: "1px solid #1a3a6e",
+      paddingBottom: "4px",
     },
     indicator: (status) => ({
       width: "20px",
       height: "20px",
       borderRadius: "50%",
-      boxShadow: `0 0 15px ${
+      boxShadow: `0 0 10px 2px ${
         status === "on" ? "lime" : "orange"
-      }, 0 0 20px white`,
+      }, 0 0 10px white`,
       backgroundColor: status === "on" ? "green" : "red",
     }),
-    devicesContainer: {
-      backgroundColor: "grey",
-      padding: "10px",
-      margin: "10px",
-      border: "1px solid black",
-    },
+
     devices: {
       display: "grid",
       gridTemplateColumns: "repeat(10, 1fr)",
       rowGap: "20px",
       padding: "10px",
+      borderRadius: "6px",
       margin: "0 10px 10px 10px",
-      backgroundColor: "#5F9EA0",
-      boxShadow: "-1px 1px 5px black, 1px 0px 5px black",
+      backgroundColor: "#0f243d",
+      boxShadow: "0 0 5px 1px black",
     },
     servo: {
       textAlign: "start",
       display: "grid",
       gridTemplateColumns: "2fr 2fr 1fr",
-      backgroundColor: "#5F9EA0",
-      margin: "0 10px",
+      backgroundColor: "#0f243d",
       padding: "10px",
-      boxShadow: "-1px 1px 5px black, 1px 0px 5px black",
+      borderRadius: "6px",
+      gap: "10px",
+      boxShadow: "0 0 5px 1px black",
     },
 
     servo_span: {
-      padding: "0 5px",
+      padding: "0 4px",
+      fontSize: "13px",
+      color: "#b0c8e8",
     },
     servo_btn: {
-      backgroundColor: "#A7C7E7",
-      padding: "0 15px",
+      backgroundColor: "#1a3a6e",
+      color: "#fff",
+      padding: "3px 14px",
+      borderRadius: "6px",
+      fontWeight: "500",
+      border: "1px solid #2c5ea8",
+      cursor: "pointer",
+    },
+    input: {
+      width: "40px",
+      borderRadius: "4px",
+      outline: "none",
     },
   };
   // end Styles
 
   return (
     <div style={styles.sidebar}>
-      <div style={styles.devicesContainer}>
+      <div style={styles.cardContainer}>
         <h5 style={styles.heading}>Devices</h5>
         <div style={styles.devices}>
           {sidebarData.devices.map((device) => {
@@ -101,14 +126,14 @@ const SideBar = ({ SetBeamAngle }) => {
           })}
         </div>
       </div>
-      <div style={styles.devicesContainer}>
+      <div style={styles.cardContainer}>
         <h5 style={styles.heading}>Servo</h5>
         <div style={styles.servo}>
-          <div style={{ display: "flex", flexDirection: "column" }}>
+          <div>
             <div>
               <span style={styles.servo_span}>Hz Angle</span>
               <input
-                style={{ width: "40px", marginLeft: "6px" }}
+                style={{ ...styles.input, marginLeft: "6px" }}
                 type="number"
                 min={0}
                 max={360}
@@ -119,18 +144,18 @@ const SideBar = ({ SetBeamAngle }) => {
             <div>
               <span style={styles.servo_span}>CurrAngle</span>
               <input
-                style={{ width: "40px" }}
+                style={styles.input}
                 type="text"
                 readOnly
                 value={currAngle.hzAngle}
               />
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
+          <div>
             <div>
               <span style={styles.servo_span}>Ver Angle</span>
               <input
-                style={{ width: "40px", marginLeft: "6px" }}
+                style={{ ...styles.input, marginLeft: "6px" }}
                 type="number"
                 min={0}
                 max={10}
@@ -141,7 +166,7 @@ const SideBar = ({ SetBeamAngle }) => {
             <div>
               <span style={styles.servo_span}>Curr Angle</span>
               <input
-                style={{ width: "40px" }}
+                style={styles.input}
                 type="text"
                 readOnly
                 value={currAngle.verAngle}

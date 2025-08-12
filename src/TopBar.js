@@ -63,21 +63,28 @@ const TopBar = () => {
   const styles = {
     topbar: {
       display: "flex",
-      justifyContent: "start",
+      justifyContent: "flex-start",
       alignItems: "center",
-      backgroundColor: "#191970",
-      height: "40px",
+      backgroundColor: "#0b1e3d", 
+      height: "48px",
+      padding: "0 12px",
+      borderBottom: "2px solid #1a3a6e", 
+     
     },
-    tab: {
-      margin: "20px",
-    },
+
     button: {
-      color: "white",
-      backgroundColor: "black",
-      margin: "0 20px",
-      borderRadius: "10px",
-      transition: "all 0.4s",
+      color: "#e0e0e0",
+      backgroundColor: "#1a3a6e", 
+      border: "1px solid #2c5ea8",
+      padding: "6px 14px",
+      margin: "0 8px",
+      borderRadius: "6px",
+      fontSize: "14px",
+      fontWeight: "500",
+      letterSpacing: "0.5px",
+      transition: "all 0.3s ease",
       cursor: "pointer",
+
     },
 
     popup: (name) => ({
@@ -93,6 +100,12 @@ const TopBar = () => {
       color: "#333",
       cursor: "grab",
     }),
+    section: {
+      border: "1px solid black",
+      padding: "8px",
+      marginBottom: "8px",
+      backgroundColor: "#fff",
+    },
     rightSection: {
       display: "flex",
       marginLeft: "50vw",
@@ -115,16 +128,20 @@ const TopBar = () => {
           }}
           onMouseDown={handleMouseDown}
         >
-          <button
-            style={{ ...styles.button, transform: "translate( 170%,-70%)" }}
-            onClick={popupClosed}
-          >
-            x
-          </button>
-          <div>
-            <li>Settings</li>
-            <li>Settings</li>
-            <li>Settings</li>
+          <button onClick={popupClosed}>x</button>
+
+          <div style={styles.section}>
+            <h4>Identification</h4>
+            <p>
+              Drone ID: <b>#DR-2034</b>
+            </p>
+            <p>
+              Model: <b>Quadcopter QX-7</b>
+            </p>
+            <p>
+              Classification: <span style={{ color: "green" }}>Friendly</span>
+            </p>
+            <p>Origin: Unknown</p>
           </div>
         </div>
       </div>
@@ -143,16 +160,14 @@ const TopBar = () => {
           }}
           onMouseDown={handleMouseDown}
         >
-          <button
-            style={{ ...styles.button, transform: "translate( 170%,-70%)" }}
-            onClick={popupClosed}
-          >
-            x
-          </button>
-          <div>
-            <li>functions</li>
-            <li>functions</li>
-            <li>functions</li>
+          <button onClick={popupClosed}>x</button>
+          <div style={styles.section}>
+            <h4>Detection</h4>
+            <p>Time: 14:23:56</p>
+            <p>Distance: 3.2 km</p>
+            <p>Altitude: 150 m</p>
+            <p>Speed: 45 km/h</p>
+            <p>Direction: 35°</p>
           </div>
         </div>
       </div>
@@ -164,21 +179,19 @@ const TopBar = () => {
           style={{ ...styles.popup("data"), left: position.x, top: position.y }}
           onMouseDown={handleMouseDown}
         >
-          <button
-            style={{ ...styles.button, transform: "translate( 170%,-70%)" }}
-            onClick={popupClosed}
-          >
-            x
-          </button>
-          <div>
-            <li>received</li>
-            <li>received</li>
-            <li>received</li>
+          <button onClick={popupClosed}>x</button>
+          <div style={styles.section}>
+            <h4>Observe</h4>
+            <p>Flight Path: NE Corridor</p>
+            <p>Last Contact: 14:25:03</p>
+            <p>Landing</p>
+            <p>ETA: 03:15 min</p>
+            <p>Signal: RF / GPS</p>
+            <p>Battery: 78%</p>
           </div>
         </div>
       </div>
       <div style={styles.rightSection}>
-        <div>Alarm</div>
         <button style={styles.button}>SystemControl</button>
       </div>
     </div>
