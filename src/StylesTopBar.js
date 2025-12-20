@@ -1,0 +1,50 @@
+export const styles = {
+    topbar: {
+      display: "flex",
+      justifyContent: "flex-start",
+      alignItems: "center",
+      backgroundColor: "#0b1e3d",
+      height: "48px",
+      padding: "0 12px",
+      borderBottom: "2px solid #1a3a6e",
+    },
+
+    button: {
+      color: "#e0e0e0",
+      backgroundColor: "#1a3a6e",
+      border: "1px solid #2c5ea8",
+      padding: "6px 14px",
+      margin: "0 8px",
+      borderRadius: "6px",
+      fontSize: "14px",
+      fontWeight: "500",
+      letterSpacing: "0.5px",
+      transition: "all 0.3s ease",
+      cursor: "pointer",
+    },
+
+    popup: (name, popup) => ({
+      display: "block",
+      backgroundColor: "white",
+      padding: "16px",
+      position: "absolute",
+      zIndex: 1,
+      transformOrigin: "top left",
+      transform: popup.includes(name) ? "scale(1)" : "scale(0)",
+      transition: "transform 0.5s ease",
+      boxShadow: "-2px 2px 5px black",
+      color: "#333",
+      cursor: "grab",
+    }),
+    section: {
+      border: "1px solid black",
+      padding: "8px",
+      marginBottom: "8px",
+      backgroundColor: "#fff",
+    },
+    rightSection: {
+      display: "flex",
+      marginLeft: "50vw",
+      color: "white",
+    },
+  };

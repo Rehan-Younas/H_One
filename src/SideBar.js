@@ -35,7 +35,7 @@ const SideBar = ({ SetBeamAngle }) => {
   // Styles
   const styles = {
     sidebar: {
-      backgroundColor: "#0b1e3d", // deep navy
+      backgroundColor: "#0b1e3d", 
       color: "#e0e0e0",
       height: "100%",
       padding: "12px",
@@ -54,7 +54,7 @@ const SideBar = ({ SetBeamAngle }) => {
       margin: "8px 0",
       fontSize: "14px",
       letterSpacing: "1px",
-      color: "#4a8ad4", // bright control-blue accent
+      color: "#4a8ad4", 
       borderBottom: "1px solid #1a3a6e",
       paddingBottom: "4px",
     },
@@ -70,7 +70,7 @@ const SideBar = ({ SetBeamAngle }) => {
 
     devices: {
       display: "grid",
-      gridTemplateColumns: "repeat(10, 1fr)",
+      gridTemplateColumns: "repeat(5, 1fr)",
       rowGap: "20px",
       padding: "10px",
       borderRadius: "6px",
@@ -84,6 +84,8 @@ const SideBar = ({ SetBeamAngle }) => {
       gridTemplateColumns: "2fr 2fr 1fr",
       backgroundColor: "#0f243d",
       padding: "10px",
+      margin: "0 10px 10px 10px",
+
       borderRadius: "6px",
       gap: "10px",
       boxShadow: "0 0 5px 1px black",
@@ -118,10 +120,10 @@ const SideBar = ({ SetBeamAngle }) => {
         <div style={styles.devices}>
           {sidebarData.devices.map((device) => {
             return (
-              <>
+              <div key={device.label} style={{display:"flex", gap:"10px"}}>
                 <div>{device.label}</div>
                 <div style={styles.indicator(device.status)}></div>
-              </>
+              </div>
             );
           })}
         </div>
